@@ -26,7 +26,7 @@ export default function HeroBackground() {
 					src={src}
 					alt=""
 					aria-hidden="true"
-					className="absolute inset-0 h-full w-full object-cover object-top"
+					className="absolute inset-0 h-full w-full object-contain md:object-cover object-top"
 					fetchPriority={idx === 0 ? "high" : "low"}
 					loading={idx === 0 ? "eager" : "lazy"}
 					style={{
