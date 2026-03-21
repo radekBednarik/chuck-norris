@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "frontend-designer": {
+      "source": "wyattowalsh/agents",
+      "sourceType": "github",
+      "computedHash": "9b519dbd977f60fce8f4ce2caa8e4103c4d5e817da11f7ef61d3ad3f89db8c84"
+    }
+  }
+}
