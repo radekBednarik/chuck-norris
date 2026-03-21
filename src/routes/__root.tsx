@@ -4,6 +4,9 @@ import Header from "#/components/Header";
 
 import appCss from "#/styles.css?url";
 
+const SITE_URL = "https://chuck-norris.site";
+const OG_IMAGE = `${SITE_URL}/chnorris/chuck_norris.webp`;
+
 export const Route = createRootRoute({
 	head: () => ({
 		meta: [
@@ -21,6 +24,32 @@ export const Route = createRootRoute({
 				name: "description",
 				content: "A homage to the legend, the myth, the roundhouse kick.",
 			},
+			{ name: "robots", content: "index, follow" },
+			{ name: "theme-color", content: "#1a1a1a" },
+			// Open Graph
+			{ property: "og:type", content: "website" },
+			{ property: "og:url", content: SITE_URL },
+			{ property: "og:title", content: "Chuck Norris" },
+			{
+				property: "og:description",
+				content: "A homage to the legend, the myth, the roundhouse kick.",
+			},
+			{ property: "og:image", content: OG_IMAGE },
+			{ property: "og:image:width", content: "1536" },
+			{ property: "og:image:height", content: "1024" },
+			{ property: "og:image:type", content: "image/webp" },
+			{ property: "og:image:alt", content: "Chuck Norris" },
+			{ property: "og:site_name", content: "Chuck Norris" },
+			{ property: "og:locale", content: "en_US" },
+			// Twitter Card
+			{ name: "twitter:card", content: "summary_large_image" },
+			{ name: "twitter:title", content: "Chuck Norris" },
+			{
+				name: "twitter:description",
+				content: "A homage to the legend, the myth, the roundhouse kick.",
+			},
+			{ name: "twitter:image", content: OG_IMAGE },
+			{ name: "twitter:image:alt", content: "Chuck Norris" },
 		],
 		links: [
 			{
@@ -31,6 +60,23 @@ export const Route = createRootRoute({
 				rel: "icon",
 				href: "/favicon.svg",
 				type: "image/svg+xml",
+			},
+			{
+				rel: "canonical",
+				href: SITE_URL,
+			},
+		],
+		scripts: [
+			{
+				type: "application/ld+json",
+				children: JSON.stringify({
+					"@context": "https://schema.org",
+					"@type": "WebSite",
+					name: "Chuck Norris",
+					description:
+						"A homage to the legend, the myth, the roundhouse kick.",
+					url: SITE_URL,
+				}),
 			},
 		],
 	}),
