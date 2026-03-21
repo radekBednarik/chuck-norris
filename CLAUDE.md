@@ -40,6 +40,25 @@ Theme (light/dark/auto) is managed in two places:
 
 Tailwind CSS 4 with custom CSS variables defined in `src/styles.css`. Color tokens use oklch color space. The `cn()` utility in `src/lib/utils.ts` merges class names (clsx + tailwind-merge).
 
+**Font utilities** (configured via `@theme` in `styles.css`):
+- `font-display` → Oswald (hero titles)
+- `font-sans` → Manrope (body)
+- `font-serif` → Fraunces (accent)
+
+**Custom CSS classes** (defined in `styles.css`, use these instead of duplicating with inline Tailwind):
+- `.page-wrap` — constrained width container (`min(1080px, 100% - 2rem)`)
+- `.hero-title` — display font, uppercase, tight letter-spacing
+- `.joke-progress` — animates width 0→100% over 6s linear (used by `JokesCarousel`)
+
+### Content
+
+Jokes data lives in `src/content/jokes.json` — 410 entries, each with `joke: string` and `category: string`.
+
+### Key Components
+
+- `JokesCarousel.tsx` — auto-advancing carousel (6s per joke, 400ms fade), reads from `jokes.json`
+- `HeroBackground.tsx` — rotating image background (5s interval, 1200ms fade), images from `public/chnorris/`
+
 ### Path Aliases
 
 `#/*` and `@/*` both resolve to `src/*`.
