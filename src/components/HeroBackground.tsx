@@ -4,6 +4,8 @@ const IMAGES = [
 	"/chnorris/chuck_norris.webp",
 	"/chnorris/chnorris_from_water.webp",
 	"/chnorris/chnorris_hero_stance.webp",
+	"/chnorris/chnorris_guns_blazing.webp",
+	"/chnorris/chnorris_high_kick.webp",
 ];
 
 const INTERVAL_MS = 5000;
